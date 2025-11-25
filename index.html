@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alestor STG - Holographic Terminal</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;700&family=Orbitron:wght@700&family=Vazirmatn:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* --- Global Variables & Reset --- */
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-card: rgba(13, 17, 23, 0.6);
+            --border-glow: #00d4ff;
+            --text-primary: #e0e0e0;
+            --text-secondary: #a0a0a0;
+            --accent-cyan: #00d4ff;
+            --accent-magenta: #ff00ff;
+            --success-color: #00ff88;
+            --danger-color: #ff4757;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- Animated Holographic Background --- */
+        .holographic-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-image:
+                linear-gradient(rgba(10, 10, 10, 0.9) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(10, 10, 10, 0.9) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: bg-move 20s linear infinite;
+        }
+
+        @keyframes bg-move {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            100% {
+                transform: translate(50px, 50px);
+            }
+        }
+
+        /* --- Custom Scrollbar --- */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-cyan);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-magenta);
+        }
+
+        /* --- Typography --- */
+        h1,
+        h2,
+        h3,
+        .english-text {
+            font-family: 'Exo 2', 'Vazirmatn', sans-serif;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            text-align: center;
+            color: var(--accent-cyan);
+            text-shadow: 0 0 10px var(--accent-cyan), 0 0 20px var(--accent-cyan), 0 0 30px var(--accent-cyan);
+            animation: text-flicker 3s infinite alternate;
+            margin-bottom: 0.5rem;
+        }
+
+        @keyframes text-flicker {
+
+            0%,
+            19%,
+            21%,
+            23%,
+            25%,
+            54%,
+            56%,
+            100% {
+                text-shadow: 0 0 10px var(--accent-cyan), 0 0 20px var(--accent-cyan), 0 0 30px var(--accent-cyan);
+            }
+
+            20%,
+            24%,
+            55% {
+                text-shadow: none;
+            }
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .tagline {
+            text-align: center;
+            font-style: italic;
+            color: var(--text-secondary);
+            border-top: 1px solid rgba(0, 212, 255, 0.3);
+            border-bottom: 1px solid rgba(0, 212, 255, 0.3);
+            padding: 10px;
+            margin-bottom: 40px;
+        }
+
+        /* --- Main Container --- */
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- Holographic Card --- */
+        .card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.2), inset 0 0 15px rgba(0, 212, 255, 0.1);
+            animation: glow-pulse 4s ease-in-out infinite;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        @keyframes glow-pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 15px rgba(0, 212, 255, 0.2), inset 0 0 15px rgba(0, 212, 255, 0.1);
+            }
+
+            50% {
+                box-shadow: 0 0 25px rgba(0, 212, 255, 0.4), inset 0 0 20px rgba(0, 212, 255, 0.2);
+            }
+        }
+
+        .card:hover {
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: 0 0 25px rgba(0, 212, 255, 0.5), inset 0 0 25px rgba(0, 212, 255, 0.2);
+        }
+
+        .card h2 {
+            color: var(--accent-magenta);
+            margin-bottom: 20px;
+            text-shadow: 0 0 5px var(--accent-magenta);
+        }
+
+        /* --- Steps & Components --- */
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .step-number {
+            background: rgba(0, 212, 255, 0.1);
+            color: var(--accent-cyan);
+            font-weight: bold;
+            border: 2px solid var(--accent-cyan);
+            border-radius: 50%;
+            min-width: 45px;
+            height: 45px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            box-shadow: 0 0 10px var(--accent-cyan), inset 0 0 10px var(--accent-cyan);
+            animation: number-pulse 2s infinite;
+        }
+
+        @keyframes number-pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .step-content h3 {
+            color: var(--accent-cyan);
+            margin-bottom: 15px;
+        }
+
+        /* --- Table --- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        th,
+        td {
+            padding: 12px 15px;
+            text-align: right;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.1);
+        }
+
+        thead th {
+            background: rgba(0, 212, 255, 0.1);
+            color: var(--accent-cyan);
+            font-weight: 700;
+            text-shadow: 0 0 5px var(--accent-cyan);
+        }
+
+        tbody tr:hover {
+            background: rgba(0, 212, 255, 0.05);
+        }
+
+        /* --- Lists & Code --- */
+        ul {
+            list-style-type: none;
+            padding-right: 0;
+        }
+
+        ul li {
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%2300d4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>') no-repeat right center;
+            padding-right: 35px;
+            margin-bottom: 15px;
+        }
+
+        code {
+            background: rgba(0, 212, 255, 0.1);
+            color: var(--accent-cyan);
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-family: 'Exo 2', monospace;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+        }
+
+        /* --- Checklist --- */
+        .checklist li {
+            background: none;
+            padding-right: 0;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .checklist input[type="checkbox"] {
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--accent-cyan);
+            border-radius: 5px;
+            background: transparent;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .checklist input[type="checkbox"]:checked {
+            background-color: var(--accent-cyan);
+            box-shadow: 0 0 10px var(--accent-cyan);
+        }
+
+        .checklist input[type="checkbox"]:checked::after {
+            content: '✔';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--bg-primary);
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .checklist label {
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+
+        .checklist input[type="checkbox"]:checked+label {
+            color: var(--success-color);
+        }
+
+        #checklist-status {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px;
+            transition: all 0.5s ease;
+            border: 1px solid transparent;
+        }
+
+        .status-ready {
+            background-color: rgba(0, 255, 136, 0.1);
+            color: var(--success-color);
+            border-color: var(--success-color);
+            text-shadow: 0 0 8px var(--success-color);
+            animation: success-pulse 1s ease-in-out;
+        }
+
+        @keyframes success-pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .status-wait {
+            background-color: rgba(160, 160, 160, 0.1);
+            color: var(--text-secondary);
+            border-color: var(--text-secondary);
+        }
+
+        /* --- Music Player --- */
+        #music-player {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 10px;
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+        }
+
+        #play-pause-btn {
+            background: none;
+            border: none;
+            color: var(--accent-cyan);
+            font-size: 24px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #play-pause-btn:hover {
+            transform: scale(1.1);
+        }
+
+        #volume-slider {
+            width: 80px;
+            accent-color: var(--accent-cyan);
+        }
+
+        .player-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-family: 'Exo 2', sans-serif;
+        }
+
+        #start-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            cursor: pointer;
+            transition: opacity 0.5s ease;
+        }
+
+        #start-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        #start-overlay p {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            color: var(--accent-cyan);
+            text-shadow: 0 0 10px var(--accent-cyan);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .container {
+                padding: 10px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .step {
+                flex-direction: column;
+                align-items: flex-end;
+            }
+
+            #music-player {
+                bottom: 10px;
+                left: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="holographic-bg"></div>
+
+    <div id="start-overlay">
+        <p>CLICK TO ACTIVATE TERMINAL</p>
+    </div>
+
+    <div class="container">
+        <header class="main-header">
+            <h1>Alestor STG⚡</h1>
+            <p class="subtitle english-text">Smart Money Sniper V2</p>
+            <p class="tagline">"Precision is not luck — it's liquidity awareness."</p>
+        </header>
+
+        <main>
+            <!-- Section 1: Basic Logic -->
+            <section class="card">
+                <h2>منطق پایه بازار</h2>
+                <p>بازار همیشه با دو حرکت اصلی کار می‌کند:</p>
+                <ul>
+                    <li><strong>گرفتن نقدینگی (Liquidity Grab):</strong> بازار برای تأمین حرکت بعدی، ابتدا استاپ‌ها را
+                        در سطوح کلیدی می‌زند.</li>
+                    <li><strong>ارسال قیمت به سمت نقدینگی بعدی (Liquidity Delivery):</strong> پس از تخلیه، قیمت به سمت
+                        هدف بعدی حرکت می‌کند.</li>
+                </ul>
+                <div class="goal-box"
+                    style="margin-top: 20px; padding: 15px; border-right: 4px solid var(--accent-magenta); background: rgba(255, 0, 255, 0.1);">
+                    <h3 style="color: var(--accent-magenta);">هدف تو:</h3>
+                    <p>صبر کن تا فاز اول تمام شود (یعنی استاپ بقیه بخورد). سپس درست در شروع فاز دوم، با 0.5 تا 1 کندل پس
+                        از <strong>Drawdown</strong> وارد شو.</p>
+                </div>
+            </section>
+
+            <!-- Section 2: 5-Step Entry Structure -->
+            <section class="card">
+                <h2>ساختار ۵ مرحله‌ای ورود</h2>
+                <div class="steps">
+                    <!-- Step 1 -->
+                    <div class="step">
+                        <span class="step-number">۱</span>
+                        <div class="step-content">
+                            <h3>Market Context (سوگیری تایم فریم بالا)</h3>
+                            <p class="english-text">Timeframe: 15m / 1h</p>
+                            <ul>
+                                <li>اگر <strong>Buy</strong> داری → فقط دنبال <strong>Higher Highs (HH)</strong> و
+                                    <strong>Higher Lows (HL)</strong> باش.</li>
+                                <li>اگر <strong>Sell</strong> داری → فقط دنبال <strong>Lower Lows (LL)</strong> و
+                                    <strong>Lower Highs (LH)</strong> باش.</li>
+                                <li>آخرین <strong>CHOCH</strong> یا <strong>BOS</strong> را مشخص کن.</li>
+                                <li>محدوده <strong>External Range</strong> را رسم کن.</li>
+                                <li>ناحیه‌ای که <strong>BOS</strong> در آن ایجاد شده، مرکز تصمیم بانک‌هاست.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="step">
+                        <span class="step-number">۲</span>
+                        <div class="step-content">
+                            <h3>Liquidity Engineering (پویش تایم فریم پایین)</h3>
+                            <p class="english-text">Timeframe: 5m → 1m</p>
+                            <ul>
+                                <li><strong>Equal Highs / Lows</strong></li>
+                                <li><strong>Inducement levels</strong></li>
+                                <li><strong>FVG</strong> (ایمبالنس بین کندل BOS و قبلی)</li>
+                                <li><strong>Order Block مؤسسه‌ای</strong></li>
+                            </ul>
+                            <p style="color: var(--accent-magenta); font-weight: bold;">معمولاً قبل از حرکت اصلی، بازار
+                                یکی از سطوح واضح را می‌زند و سپس برمی‌گردد. آن نقطه، طلایی‌ترین لحظه برای ورود است.</p>
+                        </div>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="step">
+                        <span class="step-number">۳</span>
+                        <div class="step-content">
+                            <h3>Fibonacci Value Zone (تنظیم فیبوناچی اسمارت مانی)</h3>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>سطح</th>
+                                        <th>توضیح</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>0.0</code></td>
+                                        <td>مبدأ موج</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>1.0</code></td>
+                                        <td>انتهای موج</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>0.5</code></td>
+                                        <td>نقطه تعادلی نقدینگی</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>0.618</code></td>
+                                        <td>منطقه تخفیف اصلی (Buy)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>0.705</code></td>
+                                        <td>منطقه تخفیف عمیق</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>0.79</code></td>
+                                        <td>آخرین لایه قبل از باطل شدن</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>1.272 / 1.618</code></td>
+                                        <td>مناطق برداشت سود (TP)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <!-- Step 4 -->
+                    <div class="step">
+                        <span class="step-number">۴</span>
+                        <div class="step-content">
+                            <h3>The Entry Confirmation (تأییدیه ورود)</h3>
+                            <h4>شرایط ورود خرید (Buy):</h4>
+                            <ul>
+                                <li>بازار با یک <strong>ویک بلند</strong> زیر Low قبلی، نقدینگی را می‌زند.</li>
+                                <li>کندل صعودی حجیم → <strong>True BOS</strong>.</li>
+                                <li>تشکیل <strong>FVG</strong>.</li>
+                                <li>بازگشت به ناحیه همپوشانی <strong>FVG و بازه 0.705–0.618 فیبو</strong>.</li>
+                                <li>کندل تأییدی <strong>Engulf / Rejection</strong> با حجم بالا → ورود.</li>
+                                <li><strong>SL:</strong> پایین‌تر از ویک شکار نقدینگی.</li>
+                                <li><strong>TP:</strong> High قبلی یا انتهای محدوده External Range.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Step 5 -->
+                    <div class="step">
+                        <span class="step-number">۵</span>
+                        <div class="step-content">
+                            <h3>Final Checklist (چک‌لیست نهایی)</h3>
+                            <ul class="checklist">
+                                <li><input type="checkbox" id="check1"><label for="check1">BOS در تایم فریم بالا همسو
+                                        است؟</label></li>
+                                <li><input type="checkbox" id="check2"><label for="check2">نقدینگی (Liquidity) زده شده
+                                        است؟</label></li>
+                                <li><input type="checkbox" id="check3"><label for="check3">FVG و OrderBlock تشکیل
+                                        شده‌اند؟</label></li>
+                                <li><input type="checkbox" id="check4"><label for="check4">ناحیه فیبو با FVG همپوشانی
+                                        دارد؟</label></li>
+                                <li><input type="checkbox" id="check5"><label for="check5">زمان و اسپرد مناسب
+                                        است؟</label></li>
+                                <li><input type="checkbox" id="check6"><label for="check6">کندل تأییدی با حجم مناسب
+                                        مشاهده شده است؟</label></li>
+                            </ul>
+                            <div id="checklist-status" class="status-wait">لطفاً تمام موارد را بررسی کنید.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Music Player -->
+    <div id="music-player">
+        <span class="player-label">SOUNDTRACK</span>
+        <button id="play-pause-btn">▶</button>
+        <input type="range" id="volume-slider" min="0" max="100" value="30">
+    </div>
+
+    <!-- Audio Element -->
+    <!-- !!! لینک موسیقی خود را اینجا قرار دهید !!! -->
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const bgMusic = document.getElementById('bg-music');
+            const playPauseBtn = document.getElementById('play-pause-btn');
+            const volumeSlider = document.getElementById('volume-slider');
+            const startOverlay = document.getElementById('start-overlay');
+            const checkboxes = document.querySelectorAll('.checklist input[type="checkbox"]');
+            const statusDiv = document.getElementById('checklist-status');
+
+            // Set initial volume
+            bgMusic.volume = 0.3;
+
+            // --- Music Player Logic ---
+            function updatePlayPauseButton() {
+                playPauseBtn.textContent = bgMusic.paused ? '▶' : '❚❚';
+            }
+
+            playPauseBtn.addEventListener('click', () => {
+                if (bgMusic.paused) {
+                    bgMusic.play();
+                } else {
+                    bgMusic.pause();
+                }
+                updatePlayPauseButton();
+            });
+
+            volumeSlider.addEventListener('input', (e) => {
+                bgMusic.volume = e.target.value / 100;
+            });
+
+            // --- Start Overlay Logic (to handle autoplay) ---
+            startOverlay.addEventListener('click', () => {
+                bgMusic.play().then(() => {
+                    updatePlayPauseButton();
+                    startOverlay.classList.add('hidden');
+                }).catch(error => {
+                    console.log("Autoplay was prevented:", error);
+                    startOverlay.classList.add('hidden');
+                });
+            });
+
+            // --- Checklist Logic ---
+            function updateStatus() {
+                const totalCheckboxes = checkboxes.length;
+                const checkedCheckboxes = document.querySelectorAll('.checklist input[type="checkbox"]:checked').length;
+
+                if (checkedCheckboxes === totalCheckboxes) {
+                    statusDiv.textContent = 'همه شرایط فراهم است! ✅ آماده ورود.';
+                    statusDiv.className = 'status-ready';
+                } else {
+                    statusDiv.textContent = `لطفاً تمام موارد را بررسی کنید. (${checkedCheckboxes} از ${totalCheckboxes})`;
+                    statusDiv.className = 'status-wait';
+                }
+            }
+
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', updateStatus);
+            });
+
+            updateStatus();
+        });
+    </script>
+
+</body>
+
+</html>
